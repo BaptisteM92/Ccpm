@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c2321">
+<title>Dossier CCPM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E1CE;
+    --card:#F6F2E6;
+    --ink:#20241F;
+    --ink-soft:#4B4C42;
+    --stamp:#9B2C2C;
+    --olive:#57614B;
+    --olive-deep:#3F4636;
+    --line:#B9AE8C;
+    --line-soft:#D8D0B8;
+    --ok:#3F5C3B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size:3px 3px;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 0;}
+
+  /* ---------- Cover ---------- */
+  .cover{
+    border:1.5px solid var(--ink);
+    background:var(--card);
+    padding:18px 18px 16px;
+    position:relative;
+    box-shadow:3px 3px 0 rgba(32,36,31,0.12);
+  }
+  .cover .ref{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    display:flex;justify-content:space-between;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:8px;margin-bottom:12px;
+  }
+  .cover h1{
+    font-family:'Special Elite',monospace;
+    font-size:22px;
+    letter-spacing:0.03em;
+    margin:0 0 4px;
+    text-transform:uppercase;
+  }
+  .cover .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 12px;
+    line-height:1.5;
+  }
+  .cover .dates{
+    display:flex;gap:10px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+  }
+  .cover .dates span{
+    border:1px solid var(--olive);
+    color:var(--olive-deep);
+    padding:3px 8px;
+    letter-spacing:0.04em;
+  }
+  .stamp{
+    position:absolute;
+    top:14px;right:14px;
+    border:2px solid var(--stamp);
+    color:var(--stamp);
+    font-family:'Special Elite',monospace;
+    font-size:11px;
+    padding:3px 8px;
+    transform:rotate(7deg);
+    letter-spacing:0.05em;
+    opacity:0.9;
+    background:rgba(155,44,44,0.04);
+  }
+
+  /* ---------- Section titles ---------- */
+  .section-title{
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--olive-deep);
+    margin:26px 0 10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::after{
+    content:'';flex:1;height:1px;background:var(--line);
+  }
+
+  /* ---------- Situation actuelle ---------- */
+  .status-card{
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    padding:14px 16px;
+    box-shadow:3px 3px 0 rgba(32,36,31,0.10);
+  }
+  .status-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    flex-wrap:wrap;gap:6px;
+    margin-bottom:10px;
+  }
+  .status-top .week{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:26px;font-weight:700;
+    color:var(--ink);
+  }
+  .status-top .week small{
+    font-family:'Inter',sans-serif;
+    font-size:12px;font-weight:500;
+    color:var(--ink-soft);
+    margin-left:6px;
+  }
+  .status-top .phasepill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    background:var(--olive);
+    color:var(--card);
+    padding:4px 9px;
+    letter-spacing:0.03em;
+  }
+  .status-days{
+    font-size:12px;color:var(--ink-soft);margin-bottom:12px;
+  }
+  .weeknav{
+    display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;
+  }
+  .weeknav button{
+    width:26px;height:26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .weeknav button.current{
+    background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;
+  }
+  .weeknav button.done{
+    border-color:var(--ok);color:var(--ok);
+  }
+  .weeknav button.today{
+    box-shadow:0 0 0 2px var(--stamp) inset;
+  }
+  .today-link{
+    text-decoration:underline;cursor:pointer;color:var(--olive-deep);
+  }
+
+  .checklist{border-top:1px dashed var(--line);padding-top:10px;}
+  .check-row{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:9px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .check-row:last-child{border-bottom:none;}
+  .check-row input[type=checkbox]{
+    width:20px;height:20px;flex:none;margin-top:2px;
+    accent-color:var(--olive-deep);
+    cursor:pointer;
+  }
+  .check-row .txt b{
+    font-size:13.5px;display:block;margin-bottom:2px;
+  }
+  .check-row .txt span{
+    font-size:12.5px;color:var(--ink-soft);line-height:1.4;
+  }
+  .check-row.checked .txt b, .check-row.checked .txt span{
+    text-decoration:line-through;
+    text-decoration-color:var(--line);
+    opacity:0.55;
+  }
+  .validated-stamp{
+    margin-top:12px;
+    display:inline-block;
+    border:2px solid var(--ok);
+    color:var(--ok);
+    font-family:'Special Elite',monospace;
+    font-size:12px;
+    padding:4px 10px;
+    transform:rotate(-4deg);
+    letter-spacing:0.05em;
+  }
+  .phase-note{
+    margin-top:12px;
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--line-soft);
+    padding:8px 10px;
+    border-left:3px solid var(--stamp);
+    line-height:1.5;
+  }
+
+  /* ---------- Objectifs / carnet ---------- */
+  .goals{display:flex;flex-direction:column;gap:10px;}
+  .goal-card{
+    background:var(--card);
+    border:1px solid var(--ink);
+    padding:12px 14px;
+  }
+  .goal-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:6px;
+  }
+  .goal-head b{font-size:13.5px;}
+  .goal-head .target{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--olive-deep);
+  }
+  .bar-outer{
+    height:8px;background:var(--line-soft);
+    border:1px solid var(--line);
+    margin:8px 0 8px;
+    position:relative;
+  }
+  .bar-inner{
+    height:100%;background:var(--olive);
+  }
+  .goal-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;flex-wrap:wrap;
+  }
+  .goal-foot .current{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .goal-foot .current small{
+    font-family:'Inter',sans-serif;
+    color:var(--ink-soft);font-size:11px;
+    display:block;
+  }
+  .goal-foot form{
+    display:flex;gap:6px;
+  }
+  .goal-foot input{
+    width:64px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    border:1px solid var(--ink);
+    background:#fff;
+    padding:5px 6px;
+  }
+  .goal-foot button{
+    font-family:'Inter',sans-serif;
+    font-size:11.5px;
+    font-weight:600;
+    border:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    padding:5px 9px;
+    cursor:pointer;
+  }
+
+  /* ---------- Phases (classeur complet) ---------- */
+  .phase{
+    border:1px solid var(--ink);
+    background:var(--card);
+    margin-bottom:10px;
+  }
+  .phase summary{
+    list-style:none;
+    cursor:pointer;
+    padding:12px 14px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    letter-spacing:0.02em;
+  }
+  .phase summary::-webkit-details-marker{display:none;}
+  .phase summary .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    font-weight:400;
+  }
+  .phase summary::after{
+    content:'+';
+    font-family:'IBM Plex Mono',monospace;
+    font-size:16px;
+  }
+  .phase[open] summary::after{content:'–';}
+  .phase-body{padding:0 14px 16px;border-top:1px dashed var(--line);}
+  .phase-focus{
+    font-size:12.5px;color:var(--ink-soft);
+    padding:12px 0 4px;line-height:1.5;
+  }
+  .session{
+    margin-top:14px;
+    border-left:3px solid var(--olive);
+    padding-left:10px;
+  }
+  .session h4{
+    font-size:13.5px;margin:0 0 6px;
+  }
+  .session p{
+    font-size:12.5px;color:var(--ink-soft);
+    line-height:1.5;margin:0 0 6px;
+  }
+  .session p b{color:var(--ink);font-weight:600;}
+  .phase .note{
+    margin-top:14px;font-size:12px;
+    background:var(--line-soft);
+    padding:8px 10px;
+    border-left:3px solid var(--stamp);
+    line-height:1.5;
+  }
+
+  /* ---------- Adaptation pied ---------- */
+  .adapt-card{
+    background:var(--card);
+    border:1.5px solid var(--stamp);
+    padding:14px 16px;
+    box-shadow:3px 3px 0 rgba(155,44,44,0.08);
+  }
+  .adapt-card h3{
+    font-family:'Special Elite',monospace;
+    font-size:13px;margin:0 0 8px;
+    text-transform:uppercase;letter-spacing:0.04em;
+    color:var(--stamp);
+  }
+  .adapt-card p{
+    font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin:0 0 10px;
+  }
+  .tlight{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+  .tlight span{
+    font-size:11.5px;font-family:'IBM Plex Mono',monospace;
+    padding:4px 8px;border:1px solid;line-height:1.4;
+  }
+  .tlight .green{color:var(--ok);border-color:var(--ok);}
+  .tlight .amber{color:#8A6D1F;border-color:#8A6D1F;}
+  .tlight .red{color:var(--stamp);border-color:var(--stamp);}
+  .adapt-list{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  .adapt-list li{margin-bottom:7px;}
+  .adapt-list b{color:var(--ink);}
+
+  /* ---------- Glossaire ---------- */
+  .glossary{display:flex;flex-direction:column;gap:8px;}
+  .gloss-item{background:var(--card);border:1px solid var(--line);padding:11px 13px;}
+  .gloss-item h4{
+    font-size:13.5px;margin:0 0 6px;
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    flex-wrap:wrap;
+  }
+  .gloss-item h4 .foottag{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    color:var(--stamp);border:1px solid var(--stamp);
+    padding:1px 5px;white-space:nowrap;
+  }
+  .gloss-item p{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 4px;}
+  .gloss-item p b{color:var(--ink);}
+  .gloss-item .foot-note{
+    font-size:11.5px;color:var(--stamp);margin-top:5px;line-height:1.45;
+  }
+
+  /* ---------- Repères techniques ---------- */
+  .tips{
+    background:var(--card);border:1px solid var(--ink);padding:12px 14px;
+  }
+  .tips div{margin-bottom:10px;}
+  .tips div:last-child{margin-bottom:0;}
+  .tips b{font-size:13px;display:block;margin-bottom:3px;}
+  .tips span{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+
+  /* ---------- Footer ---------- */
+  .footer{
+    margin-top:26px;font-size:11.5px;color:var(--ink-soft);
+    text-align:center;line-height:1.6;
+  }
+  .footer a{color:var(--ink-soft);}
+  .reset-link{
+    display:block;margin-top:10px;text-decoration:underline;cursor:pointer;
+    background:none;border:none;font-size:11px;color:var(--ink-soft);
+    font-family:'Inter',sans-serif;
+  }
+  .loading{text-align:center;padding:40px 0;font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="loading">Ouverture du dossier…</div>
+</div>
+
+<script>
+const START_DATE = new Date(2026,6,20); // lundi 20 juillet 2026
+const TARGET_END = new Date(2026,9,5); // repère "début octobre"
+const TOTAL_WEEKS = 9;
+const STORAGE_KEY = 'ccpm-dossier-9s-v1';
+
+let selectedWeek = null;
+
+let state = {
+  completed: {},
+  prs: {
+    pompes: {value:6, date:null},
+    gainage: {value:90, date:null},
+    rameur: {value:null, date:null}
+  }
+};
+
+const phases = [
+  { id:'p1', num:1, weeksLabel:'Semaines 1 à 3', title:'Fondations & découverte rameur', range:[1,3],
+    focus:"Partir de la base réelle : apprendre le geste du rameur depuis zéro (jamais essayé), construire un premier volume de pompes propre à partir de 6, stabiliser un gainage tenu depuis 1m30.",
+    sessions:{
+      A:{titre:'Séance A — Poussée / Pompes',
+         echauffement:"5 min rameur très souple (ou vélo/marche rapide) + mobilité épaules (rotations, écartés élastique 2×15).",
+         principal:"Semaine 1 : confirme ton max de pompes d'affilée (base connue : 6 — note le résultat dans le carnet). Semaines 1 à 2 : 6 séries de (max − 2) répétitions, repos 90 s, tempo contrôlé 3-1-1, jamais jusqu'à l'échec. Semaine 3 : re-teste ton max.",
+         accessoire:"Développé couché 3×8 (charge légère) · Développé incliné haltères 3×10 · Extension triceps poulie 3×12.",
+         gainage:"Planche 3×20-30 s (en dessous de ton max de 1m30, pour construire du volume sans t'épuiser)."},
+      B:{titre:'Séance B — Rameur / Découverte technique',
+         echauffement:"5 min marche ou vélo doux + mobilité cheville et hanches (dead bug 2×10).",
+         principal:"Semaine 1 : première prise en main du rameur. Travail uniquement technique, sans chrono ni notion de vitesse : 8 à 10 tirées de 1 min à allure très facile (18-20 coups/min), 1 min de repos entre chaque, en insistant sur l'ordre jambes → buste → bras à la traction puis bras → buste → jambes au retour. Semaine 2 : même logique, blocs de 2 min d'effort / 1 min de repos ×5-6, toujours facile. Semaine 3 : premier bloc continu de 10 min à allure très confortable, en gardant la technique propre du début à la fin — l'objectif est de terminer sans casser le geste, pas d'aller vite.",
+         accessoire:"Tirage horizontal poulie 3×10 (charge légère, même schéma gestuel que le rameur) · Rowing haltère unilatéral 3×8/bras.",
+         gainage:"Planche latérale 3×15-20 s/côté."},
+      C:{titre:'Séance C — Circuit découverte',
+         echauffement:"5 min marche + mobilité hanches.",
+         principal:"3 tours légers : pompes (max − 2) reps → rameur 2 min à allure très facile → planche 20-30 s (genoux au sol si besoin) → presse à cuisses 12 → tirage vertical 10. Repos 90 s entre exercices, 3 min entre tours. Ces 3 premières semaines, l'objectif est d'enchaîner proprement, pas de chercher la performance.",
+         accessoire:"",
+         gainage:"Finisher (semaine 3 uniquement) : test planche max, une fois (note le record)."}
+    },
+    note:"Semaine 3 = semaine test : re-teste pompes max et planche max, fais un bloc rameur continu de 10-12 min à allure très facile pour vérifier que la technique tient sur la durée."
+  },
+  { id:'p2', num:2, weeksLabel:'Semaines 4 à 6', title:'Développement', range:[4,6],
+    focus:"Monter en volume de pompes, poser une allure rameur repérable et régulière, allonger progressivement la tenue de gainage.",
+    sessions:{
+      A:{titre:'Séance A — Poussée / Pompes',
+         echauffement:"5 min rameur + mobilité.",
+         principal:"6 séries de (max − 2) répétitions, repos 75 s, tempo 2-1-1. Semaine 6 : re-teste ton max de pompes d'affilée.",
+         accessoire:"Développé couché 3×8-10 · Incliné haltères 3×10 · Dips assistés 3×10 · Triceps poulie 3×12.",
+         gainage:"Planche 3×40-50 s."},
+      B:{titre:'Séance B — Rameur / Pose d’allure',
+         echauffement:"5 min rameur souple.",
+         principal:"3×5 min à allure confortable-soutenue (22-24 coups/min), repos 2 min entre blocs. Commence à repérer ton allure moyenne au 500 m si le compteur l'affiche, sans forcer. Semaine 6 : 1×2000 m à allure stable pour avoir un premier repère chronométré.",
+         accessoire:"Tirage horizontal poulie 3×10 · Rowing unilatéral 3×10/bras.",
+         gainage:"Planche latérale 3×30 s/côté."},
+      C:{titre:'Séance C — Circuit',
+         echauffement:"5 min rameur.",
+         principal:"3 tours : pompes (max − 2) → rameur 3 min allure soutenue → planche 40 s (genoux au sol si besoin) → hip thrust 12 → tirage vertical 12. Repos 60 s entre exercices, 2 min entre tours.",
+         accessoire:"",
+         gainage:"Finisher : 1×1000 m rameur à allure stable."}
+    },
+    note:"Semaine 6 = semaine test : pompes max, planche max, 2000 m rameur chronométré à allure stable — ton premier vrai repère de vitesse sur l'eau (enfin, sur le rameur)."
+  },
+  { id:'p3', num:3, weeksLabel:'Semaines 7 à 8', title:'Spécifique', range:[7,8],
+    focus:"Se rapprocher des conditions de l'épreuve : allure rameur proche de la cible, pompes proches du seuil, gainage tenu sous fatigue.",
+    sessions:{
+      A:{titre:'Séance A — Poussée / Pompes',
+         echauffement:"5 min rameur.",
+         principal:"Test max en début de séance (note le record), puis 4 séries dégressives (max − 2), repos 60 s.",
+         accessoire:"Développé couché 3×6-8 (plus lourd) · Pompes explosives 3×6 · Dips assistés 3×10.",
+         gainage:"Planche 3×50-60 s."},
+      B:{titre:'Séance B — Rameur / Spécifique',
+         echauffement:"5 min rameur.",
+         principal:"2×1000 m à l'allure la plus proche possible de 2:00-2:10/500m (l'objectif final est 2:00/500m pour boucler 3 km en 12 min), repos 3 min. Une fois dans la phase : test chronométré 2000 m complet pour situer ta progression.",
+         accessoire:"Tirage horizontal 3×10 (volume réduit pour préserver l'énergie).",
+         gainage:"Planche lestée légère 2×30 s + planche latérale 3×40 s/côté."},
+      C:{titre:'Séance C — Simulation épreuve allégée',
+         echauffement:"5 min rameur.",
+         principal:"Semaine 8 (une fois) : pompes max reps → repos 3 min → 3000 m rameur chronométré (juste pour situer ton niveau, sans objectif de temps précis à ce stade) → repos 5 min → planche max hold. Les autres séances : même circuit allégé, 2 tours.",
+         accessoire:"",
+         gainage:"Inclus dans la simulation."}
+    },
+    note:"En semaine 8, fais la répétition complète (pompes + rameur + planche) pour caler tes sensations et savoir précisément où tu en es sur les 3000 m avant l'épreuve."
+  },
+  { id:'p4', num:4, weeksLabel:'Semaine 9', title:'Affûtage', range:[9,9],
+    focus:"Réduire le volume, garder juste assez d'intensité pour rester affûté, arriver frais et confiant le jour J.",
+    sessions:{
+      A:{titre:'Séance A — Rappel technique',
+         echauffement:"5 min rameur souple.",
+         principal:"Pompes 3×8-10, tempo propre, sans aller à l'échec.",
+         accessoire:"Mobilité générale.",
+         gainage:"Planche 2×45 s."},
+      B:{titre:'Séance B — Rameur affûté',
+         echauffement:"5 min rameur souple.",
+         principal:"2×500 m à allure vive mais contrôlée, repos complet 3 min — pour sentir la technique sous vitesse sans se fatiguer.",
+         accessoire:"",
+         gainage:""},
+      C:{titre:'Séance C — Repos actif',
+         echauffement:"5 min rameur.",
+         principal:"Milieu de semaine : séance très légère (pompes 2×10 sous-max, gainage 2×30 s, 1000 m rameur tranquille). Puis repos complet 48h avant l'épreuve.",
+         accessoire:"",
+         gainage:""}
+    },
+    note:"Dernier rappel technique en tout début de semaine, puis repos, sommeil et hydratation avant le jour J. Avec une base de départ à 6 pompes et un rameur découvert cette semaine 1, viser 30 pompes et 12 min sur 3 km en seulement 9 semaines est ambitieux : reste régulier, valorise chaque record battu dans le carnet, et n'hésite pas à prolonger la phase Spécifique de quelques séances supplémentaires si besoin avant le jour J."
+  }
+];
+
+function getWeekNumber(){
+  const now = new Date();
+  const diffDays = Math.floor((now - START_DATE)/86400000);
+  let w = Math.floor(diffDays/7)+1;
+  if(w<1) w=1;
+  if(w>TOTAL_WEEKS) w=TOTAL_WEEKS;
+  return w;
+}
+function getDaysLeft(){
+  const now = new Date();
+  return Math.ceil((TARGET_END-now)/86400000);
+}
+function getPhaseForWeek(w){
+  return phases.find(p=>w>=p.range[0] && w<=p.range[1]) || phases[0];
+}
+function fmtTime(sec){
+  if(sec==null) return '—';
+  const m = Math.floor(sec/60);
+  const s = Math.round(sec%60);
+  return m+':'+String(s).padStart(2,'0');
+}
+function parseTime(str){
+  if(!str) return null;
+  str = str.trim();
+  if(str.includes(':')){
+    const [m,s] = str.split(':').map(Number);
+    if(isNaN(m)||isNaN(s)) return null;
+    return m*60+s;
+  }
+  const n = Number(str);
+  return isNaN(n) ? null : n;
+}
+function clampPct(n){ return Math.max(0,Math.min(100,n)); }
+
+async function loadState(){
+  try{
+    const r = await window.storage.get(STORAGE_KEY);
+    if(r && r.value){
+      const saved = JSON.parse(r.value);
+      state = Object.assign(state, saved);
+    }
+  }catch(e){
+    // pas encore de dossier enregistré, on part des valeurs par défaut
+  }
+}
+async function saveState(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.error('Échec de sauvegarde', e);
+  }
+}
+
+function selectWeek(w){
+  selectedWeek = w;
+  render();
+}
+function toggleSession(id){
+  state.completed[id] = !state.completed[id];
+  saveState();
+  render();
+}
+function updatePR(key, rawValue){
+  let val;
+  if(key==='rameur') val = parseTime(rawValue);
+  else val = Number(rawValue);
+  if(val==null || isNaN(val) || val<=0) return;
+  state.prs[key] = {value:val, date:new Date().toISOString().slice(0,10)};
+  saveState();
+  render();
+}
+async function resetAll(){
+  if(!confirm("Effacer toutes les cases cochées et les records enregistrés ?")) return;
+  state = {completed:{}, prs:{pompes:{value:6,date:null}, gainage:{value:90,date:null}, rameur:{value:null,date:null}}};
+  await saveState();
+  render();
+}
+
+function render(){
+  const actualWeek = getWeekNumber();
+  if(selectedWeek===null) selectedWeek = actualWeek;
+  const weekNum = selectedWeek;
+  const phase = getPhaseForWeek(weekNum);
+  const daysLeft = getDaysLeft();
+  const sessKeys = ['A','B','C'];
+  const weekIds = sessKeys.map(k=>weekNum+'-'+k);
+  const doneCount = weekIds.filter(id=>state.completed[id]).length;
+
+  // weeknav
+  let weeknavHtml = '';
+  for(let w=1; w<=TOTAL_WEEKS; w++){
+    const ids = sessKeys.map(k=>w+'-'+k);
+    const allDone = ids.every(id=>state.completed[id]);
+    let cls = [];
+    if(w===weekNum) cls.push('current');
+    if(w===actualWeek) cls.push('today');
+    if(allDone) cls.push('done');
+    weeknavHtml += `<button class="${cls.join(' ')}" title="Semaine ${w}" onclick="selectWeek(${w})">${w}</button>`;
+  }
+
+  // checklist de la semaine
+  let checklistHtml = '';
+  sessKeys.forEach(k=>{
+    const s = phase.sessions[k];
+    const id = weekNum+'-'+k;
+    const checked = !!state.completed[id];
+    checklistHtml += `
+      <label class="check-row ${checked?'checked':''}">
+        <input type="checkbox" ${checked?'checked':''} onchange="toggleSession('${id}')">
+        <span class="txt"><b>${s.titre}</b><span>${s.principal.split('.')[0]}.</span></span>
+      </label>`;
+  });
+
+  const validatedStamp = doneCount===3
+    ? `<span class="validated-stamp">SEMAINE VALIDÉE</span>`
+    : '';
+
+  // objectifs
+  const pompesPct = clampPct((state.prs.pompes.value/30)*100);
+  const gainagePct = clampPct((state.prs.gainage.value/120)*100);
+  let rameurPct = 0;
+  if(state.prs.rameur.value){
+    const baseline = 900; // 15:00 comme point de départ théorique
+    const target = 720; // 12:00
+    rameurPct = clampPct(((baseline-state.prs.rameur.value)/(baseline-target))*100);
+  }
+
+  // phases (classeur complet)
+  let phasesHtml = '';
+  phases.forEach(p=>{
+    const isCurrent = p.num===phase.num;
+    let sessionsHtml = '';
+    sessKeys.forEach(k=>{
+      const s = p.sessions[k];
+      sessionsHtml += `
+        <div class="session">
+          <h4>${s.titre}</h4>
+          <p><b>Échauffement —</b> ${s.echauffement}</p>
+          <p><b>Bloc principal —</b> ${s.principal}</p>
+          ${s.accessoire ? `<p><b>Complément —</b> ${s.accessoire}</p>` : ''}
+          ${s.gainage ? `<p><b>Gainage —</b> ${s.gainage}</p>` : ''}
+        </div>`;
+    });
+    phasesHtml += `
+      <details class="phase" ${isCurrent?'open':''}>
+        <summary>Phase ${p.num} — ${p.title} <span class="tag">${p.weeksLabel}</span></summary>
+        <div class="phase-body">
+          <div class="phase-focus">${p.focus}</div>
+          ${sessionsHtml}
+          <div class="note">${p.note}</div>
+        </div>
+      </details>`;
+  });
+
+  document.getElementById('app').innerHTML = `
+    <div class="cover">
+      <span class="stamp">EN COURS</span>
+      <div class="ref"><span>N° AFFAIRE 2026-CCPM-09S</span><span>9 SEM.</span></div>
+      <h1>Dossier d'entraînement</h1>
+      <div class="sub">Préparation épreuves sportives — 3 km rameur en 12 min · 30 pompes · 2 min de gainage. Programme accéléré 9 semaines, base de départ : rameur jamais essayé, 6 pompes, 1m30 de gainage.</div>
+      <div class="dates">
+        <span>OUVERTURE 20/07/2026</span>
+        <span>ÉCHÉANCE DÉBUT OCTOBRE</span>
+      </div>
+    </div>
+
+    <div class="section-title">Situation actuelle</div>
+    <div class="status-card">
+      <div class="status-top">
+        <div class="week">S${weekNum}<small>/ ${TOTAL_WEEKS}</small></div>
+        <div class="phasepill">Phase ${phase.num} · ${phase.title}</div>
+      </div>
+      <div class="status-days">${weekNum===actualWeek
+        ? (daysLeft>0 ? `≈ ${daysLeft} jours avant l'échéance (début octobre)` : "Période d'épreuve atteinte — bon courage.")
+        : `Aperçu de la semaine ${weekNum} — <span class="today-link" onclick="selectWeek(${actualWeek})">revenir à aujourd'hui (S${actualWeek})</span>`}</div>
+      <div class="weeknav">${weeknavHtml}</div>
+      <div class="checklist">${checklistHtml}</div>
+      ${validatedStamp}
+      <div class="phase-note">${phase.focus}</div>
+    </div>
+
+    <div class="section-title">Adaptation pied gauche</div>
+    <div class="adapt-card">
+      <h3>Principe : progresser sans finir en douleur</h3>
+      <p>L'objectif est de construire la forme sans provoquer de douleur importante en fin de séance. Utilise cette règle simple pendant l'effort :</p>
+      <div class="tlight">
+        <span class="green">VERT — aucune gêne : tu continues normalement.</span>
+        <span class="amber">ORANGE — gêne légère et stable : tu continues prudemment.</span>
+        <span class="red">ROUGE — douleur qui augmente ou devient piquante : tu arrêtes cet exercice et tu passes au suivant.</span>
+      </div>
+      <p>Si un exercice reste en orange ou rouge plusieurs séances de suite, ou si la douleur dure plus d'une heure après l'entraînement, mieux vaut en parler à ton kiné ou ton médecin pour ajuster tôt plutôt que de forcer.</p>
+      <ul class="adapt-list">
+        <li><b>Rameur</b> — cale-pieds réglés au milieu du pied, jamais sur les orteils. Échauffement cheville avant chaque bloc rameur (cercles, montées sur pointe légères). Les chiffres du programme restent un objectif, pas une obligation : si le pied tire, réduis l'intensité ou la durée du bloc ce jour-là.</li>
+        <li><b>Planche (frontale et latérale)</b> — genoux au sol autorisés à tout moment ; le travail des abdominaux reste identique.</li>
+        <li><b>Pompes</b> — si l'appui sur l'avant du pied tire, pose les genoux au sol.</li>
+        <li><b>Squat gobelet et fentes marchées</b> — retirés du programme et remplacés partout par la presse à cuisses et le hip thrust, qui chargent beaucoup moins la cheville (détails dans la fiche technique plus bas).</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Carnet de progression</div>
+    <div class="goals">
+      <div class="goal-card">
+        <div class="goal-head"><b>Pompes d'affilée</b><span class="target">Objectif : 30</span></div>
+        <div class="bar-outer"><div class="bar-inner" style="width:${pompesPct}%"></div></div>
+        <div class="goal-foot">
+          <div class="current">${state.prs.pompes.value}<small>${state.prs.pompes.date ? 'testé le '+state.prs.pompes.date : 'estimation de départ'}</small></div>
+          <form onsubmit="event.preventDefault(); updatePR('pompes', this.val.value); this.val.value='';">
+            <input name="val" type="number" min="0" placeholder="nb" required>
+            <button type="submit">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-head"><b>Gainage (planche)</b><span class="target">Objectif : 2:00</span></div>
+        <div class="bar-outer"><div class="bar-inner" style="width:${gainagePct}%"></div></div>
+        <div class="goal-foot">
+          <div class="current">${fmtTime(state.prs.gainage.value)}<small>${state.prs.gainage.date ? 'testé le '+state.prs.gainage.date : 'estimation de départ'}</small></div>
+          <form onsubmit="event.preventDefault(); updatePR('gainage', this.val.value); this.val.value='';">
+            <input name="val" type="number" min="0" placeholder="sec" required>
+            <button type="submit">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-head"><b>Rameur 3 km</b><span class="target">Objectif : 12:00</span></div>
+        <div class="bar-outer"><div class="bar-inner" style="width:${rameurPct}%"></div></div>
+        <div class="goal-foot">
+          <div class="current">${fmtTime(state.prs.rameur.value)}<small>${state.prs.rameur.date ? 'testé le '+state.prs.rameur.date : 'pas encore testé'}</small></div>
+          <form onsubmit="event.preventDefault(); updatePR('rameur', this.val.value); this.val.value='';">
+            <input name="val" type="text" placeholder="mm:ss" required>
+            <button type="submit">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Classeur complet (4 phases)</div>
+    ${phasesHtml}
+
+    <div class="section-title">Fiche technique des exercices</div>
+    <div class="glossary">
+      <div class="gloss-item">
+        <h4>Rameur (ergomètre) <span class="foottag">PIED</span></h4>
+        <p><b>Position —</b> Assis, pieds calés dans les cale-pieds, genoux fléchis, bras tendus vers la poignée.</p>
+        <p><b>Mouvement —</b> Pousse d'abord avec les jambes, incline ensuite légèrement le buste en arrière, puis tire la poignée vers le bas des côtes. Retour dans l'ordre inverse : bras → buste → jambes.</p>
+        <div class="foot-note">Cale la sangle au milieu du pied, jamais sur les orteils, et échauffe la cheville avant de commencer.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Pompes <span class="foottag">PIED</span></h4>
+        <p><b>Position —</b> Mains au sol un peu plus large que les épaules, corps aligné tête-bassin-talons, appui sur l'avant des pieds.</p>
+        <p><b>Mouvement —</b> Plie les coudes à environ 45° du corps pour descendre la poitrine près du sol, puis pousse pour revenir à l'extension des bras.</p>
+        <div class="foot-note">Si l'appui sur l'avant du pied tire, pose les genoux au sol : le travail des pectoraux et triceps reste le même.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Développé couché</h4>
+        <p><b>Position —</b> Allongé sur un banc plat, barre ou machine au-dessus de la poitrine, pieds à plat au sol (juste pour stabiliser).</p>
+        <p><b>Mouvement —</b> Descends la barre jusqu'à la poitrine, coudes à ~45°, puis pousse vers le haut jusqu'à extension des bras.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Développé incliné haltères</h4>
+        <p><b>Position —</b> Allongé sur un banc incliné à 30-45°, un haltère dans chaque main au niveau des épaules.</p>
+        <p><b>Mouvement —</b> Pousse les haltères vers le haut jusqu'à extension des bras, puis redescends contrôlé.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Dips assistés</h4>
+        <p><b>Position —</b> Sur la machine à dips assistée (un contrepoids compense une partie du poids du corps), bras tendus, souvent un genou posé sur la plateforme.</p>
+        <p><b>Mouvement —</b> Plie les coudes pour descendre le corps, buste légèrement penché en avant, puis repousse jusqu'en haut.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Extension triceps à la poulie</h4>
+        <p><b>Position —</b> Debout face à une poulie haute équipée d'une barre ou d'une corde, coudes collés au corps.</p>
+        <p><b>Mouvement —</b> Pousse la barre/corde vers le bas jusqu'à extension complète des bras, puis remonte contrôlé.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Tirage horizontal à la poulie</h4>
+        <p><b>Position —</b> Assis face à une poulie basse, pieds posés à plat sur le repose-pieds (simple appui, pas de poussée), genoux légèrement fléchis.</p>
+        <p><b>Mouvement —</b> Tire la poignée vers le nombril en resserrant les omoplates, buste droit, puis reviens contrôlé.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Tirage vertical (poulie haute)</h4>
+        <p><b>Position —</b> Assis, cuisses calées sous les rouleaux, mains posées sur la barre au-dessus de la tête, un peu plus large que les épaules.</p>
+        <p><b>Mouvement —</b> Tire la barre vers le haut de la poitrine en resserrant les omoplates, puis remonte contrôlé sans à-coup.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Rowing haltère unilatéral</h4>
+        <p><b>Position —</b> Un genou et une main posés sur un banc, l'autre pied au sol pour l'équilibre, dos plat, haltère dans la main libre.</p>
+        <p><b>Mouvement —</b> Tire l'haltère vers la hanche en reculant le coude, puis redescends contrôlé.</p>
+      </div>
+      <div class="gloss-item">
+        <h4>Presse à cuisses <span class="foottag">PIED</span></h4>
+        <p><b>Remplace —</b> le squat gobelet.</p>
+        <p><b>Position —</b> Assis ou allongé dans la machine, pieds à plat sur la plateforme, écartés largeur épaules.</p>
+        <p><b>Mouvement —</b> Plie les genoux pour amener la plateforme vers toi, puis pousse pour revenir à l'extension sans verrouiller les genoux.</p>
+        <div class="foot-note">Limite l'amplitude dès que tu sens la cheville tirer en fin de flexion.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Hip thrust (poussée de hanche) <span class="foottag">PIED</span></h4>
+        <p><b>Remplace —</b> les fentes marchées.</p>
+        <p><b>Position —</b> Haut du dos calé contre un banc, pieds à plat au sol, genoux à 90°, barre ou haltère posé sur les hanches.</p>
+        <p><b>Mouvement —</b> Pousse à travers les talons pour monter les hanches jusqu'à l'alignement épaules-hanches-genoux, puis redescends contrôlé.</p>
+        <div class="foot-note">La charge passe surtout par les talons, très peu par la cheville.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Planche (gainage frontal) <span class="foottag">PIED</span></h4>
+        <p><b>Position —</b> Avant-bras au sol, corps aligné épaules-hanches-chevilles, appui sur les orteils.</p>
+        <p><b>Mouvement —</b> Aucun déplacement : tu maintiens la position en respirant normalement.</p>
+        <div class="foot-note">Genoux au sol autorisés si l'appui sur les orteils tire.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Planche latérale <span class="foottag">PIED</span></h4>
+        <p><b>Position —</b> Appui sur un avant-bras et le côté d'un pied, corps aligné, hanches ni en avant ni en arrière.</p>
+        <p><b>Mouvement —</b> Maintien de la position, sans bouger.</p>
+        <div class="foot-note">Genou au sol autorisé si l'appui latéral du pied gêne.</div>
+      </div>
+      <div class="gloss-item">
+        <h4>Planche lestée</h4>
+        <p><b>Position —</b> Comme la planche frontale, avec un disque de musculation léger posé sur le bas du dos.</p>
+        <p><b>Mouvement —</b> Aucun : la charge augmente juste la difficulté du maintien.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Repères techniques</div>
+    <div class="tips">
+      <div><b>Rameur</b><span>Séquence : jambes → buste → bras à la traction, puis bras → buste → jambes au retour. Garde les bras tendus tant que les jambes poussent. Cadence 20-24 coups/min à l'entraînement, un peu plus haut sur les tests courts.</span></div>
+      <div><b>Pompes</b><span>Gainage abdos-fessiers actif, coudes à environ 45° du corps, amplitude complète (poitrine proche du sol). Mieux vaut moins de reps bien exécutées que plus de reps à moitié.</span></div>
+      <div><b>Gainage</b><span>Bassin aligné avec les épaules, pas de creux ni de bosse dans le dos. Respiration continue et régulière, ne bloque pas l'air.</span></div>
+      <div><b>Pied gauche</b><span>Règle vert/orange/rouge : tu arrêtes l'exercice dès que la douleur monte ou pique. Les variantes plus douces (genoux au sol, presse à cuisses, hip thrust) sont détaillées plus haut.</span></div>
+    </div>
+
+    <div class="footer">
+      Pour l'avoir toujours sous la main : ouvre ce lien dans Safari ou Chrome, puis « Partager → Sur l'écran d'accueil » (iPhone) ou menu ⋮ → « Ajouter à l'écran d'accueil » (Android).
+      <button class="reset-link" onclick="resetAll()">Réinitialiser le suivi</button>
+    </div>
+  `;
+}
+
+(async function init(){
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
